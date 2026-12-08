@@ -1,0 +1,83 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={`${project.data.title} — Matias Borghi`} description={project.data.tagline}>
+  <a href="/myblog/projects" class="inline-flex items-center gap-1.5 text-sm text-stone-500 dark:text-stone-400 hover:text-emerald-700 dark:hover:text-emerald-400 mb-6">
+    ← Back to Projects
+  </a>
+
+  <article>
+    <header class="mb-8">
+      <div class="flex flex-wrap items-center gap-2.5 mb-3">
+        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">
+          {project.data.category}
+        </span>
+        <span class="text-xs font-mono text-stone-500 dark:text-stone-400">{project.data.status}</span>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-stone-950 dark:text-white mb-4">
+        {project.data.title}
+      </h1>
+      <p class="text-lg text-stone-600 dark:text-stone-300 leading-relaxed max-w-3xl mb-6">
+        {project.data.tagline}
+      </p>
+
+      <div class="flex flex-wrap items-center gap-2 mb-6">
+        {project.data.stack.map((tech) => (
+          <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-stone-200/70 dark:bg-zinc-800 text-stone-800 dark:text-stone-200">
+            {tech}
+          </span>
+        ))}
+      </div>
+
+      {project.data.github && (
+        <a
+          href={project.data.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-zinc-950 text-sm font-medium hover:bg-emerald-700 dark:hover:bg-emerald-300 transition-colors"
+        >
+          View Repository on GitHub ↗
+        </a>
+      )}
+    </header>
+
+    {project.data.cover && (
+      <figure class="mb-10 overflow-hidden rounded-2xl border border-stone-200/80 dark:border-zinc-800 shadow-md">
+        <img src={project.data.cover} alt={project.data.title} class="w-full h-auto object-cover" />
+      </figure>
+    )}
+
+    <section class="mb-10 p-6 rounded-2xl bg-stone-100/80 dark:bg-zinc-900/70 border border-stone-200/80 dark:border-zinc-800">
+      <h2 class="font-serif text-xl font-semibold text-stone-900 dark:text-white mb-3">Key Highlights</h2>
+      <ul class="space-y-2 text-sm sm:text-base text-stone-700 dark:text-stone-300 list-disc pl-5">
+        {project.data.highlights.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </section>
+
+    <div class="prose prose-stone dark:prose-invert max-w-none prose-headings:font-serif prose-a:text-emerald-700 dark:prose-a:text-emerald-400">
+      <Content />
+    </div>
+
+    {project.data.secondaryImage && (
+      <figure class="mt-10 overflow-hidden rounded-2xl border border-stone-200/80 dark:border-zinc-800 shadow-md">
+        <img src={project.data.secondaryImage} alt={`${project.data.title} architecture or gameplay`} class="w-full h-auto object-cover" />
+      </figure>
+    )}
+  </article>
+</BaseLayout>

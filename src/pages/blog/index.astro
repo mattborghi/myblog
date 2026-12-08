@@ -1,0 +1,102 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const allTags = [...new Set(posts.flatMap((p) => p.data.tags))].sort((a, b) =>
+  a.localeCompare(b)
+);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+---
+
+<BaseLayout title="Blog — Matias Borghi" description="Articles on software engineering, ROS, Julia, travel, and cooking by Matias Borghi.">
+  <section class="mb-8">
+    <p class="font-mono text-xs uppercase tracking-widest text-emerald-700 dark:text-emerald-400 mb-2">
+      Writing &amp; Notes
+    </p>
+    <h1 class="font-serif text-4xl font-semibold text-stone-950 dark:text-white mb-3">Blog</h1>
+    <p class="text-base text-stone-600 dark:text-stone-300 max-w-2xl">
+      {posts.length} posts covering software engineering, Julia, ROS, Git, travel, and kitchen experiments.
+    </p>
+  </section>
+
+  <!-- Search + Tags -->
+  <div class="mb-8 space-y-4">
+    <input
+      id="blog-search"
+      type="search"
+      placeholder="Search posts by title, excerpt, or tag..."
+      class="w-full max-w-md px-4 py-2.5 rounded-xl border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/60"
+    />
+    <div class="flex flex-wrap gap-1.5">
+      {allTags.map((tag) => (
+        <a
+          href={`/myblog/tags/${encodeURIComponent(tag.toLowerCase())}`}
+          class="px-2.5 py-1 rounded-full text-xs font-mono bg-stone-200/70 dark:bg-zinc-900 text-stone-700 dark:text-stone-300 hover:bg-emerald-100 dark:hover:bg-emerald-950 hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors"
+        >
+          #{tag}
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <!-- Posts List -->
+  <div class="divide-y divide-stone-200/80 dark:divide-zinc-800/80" id="blog-list">
+    {posts.map((post) => {
+      const slug = post.id.split('/')[0];
+      const searchText = `${post.data.title} ${post.data.excerpt} ${post.data.tags.join(' ')}`.toLowerCase();
+      return (
+        <article
+          data-search={searchText}
+          class="blog-item py-6 first:pt-0 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 group"
+        >
+          <div class="max-w-2xl">
+            <a
+              href={`/myblog/blog/${slug}`}
+              class="font-serif text-2xl font-medium text-stone-900 dark:text-stone-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors"
+            >
+              {post.data.title}
+            </a>
+            {post.data.excerpt && (
+              <p class="text-sm text-stone-600 dark:text-stone-400 mt-1.5 leading-relaxed">
+                {post.data.excerpt}
+              </p>
+            )}
+            {post.data.tags.length > 0 && (
+              <div class="flex flex-wrap gap-1.5 mt-2.5">
+                {post.data.tags.map((tag) => (
+                  <a
+                    href={`/myblog/tags/${encodeURIComponent(tag.toLowerCase())}`}
+                    class="text-xs font-mono px-2 py-0.5 rounded bg-stone-100 dark:bg-zinc-900 text-stone-600 dark:text-stone-400 hover:text-emerald-700 dark:hover:text-emerald-400"
+                  >
+                    {tag}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+          <time datetime={post.data.date.toISOString()} class="text-xs font-mono text-stone-500 dark:text-stone-400 shrink-0">
+            {formatDate(post.data.date)}
+          </time>
+        </article>
+      );
+    })}
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  const input = document.getElementById('blog-search');
+  const items = document.querySelectorAll('.blog-item');
+  input?.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    items.forEach((el) => {
+      const text = el.getAttribute('data-search') || '';
+      el.style.display = !q || text.includes(q) ? '' : 'none';
+    });
+  });
+</script>

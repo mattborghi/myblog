@@ -1,0 +1,80 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const categories = ['All', ...new Set(projects.map((p) => p.data.category))];
+---
+
+<BaseLayout
+  title="Projects — Matias Borghi"
+  description="Recent Physical AI, robotics, simulation, and wildlife conservation projects by Matias Borghi."
+>
+  <section class="mb-10">
+    <p class="font-mono text-xs uppercase tracking-widest text-emerald-700 dark:text-emerald-400 mb-2">
+      Portfolio &amp; R&amp;D
+    </p>
+    <h1 class="font-serif text-4xl font-semibold text-stone-950 dark:text-white mb-3">
+      Projects
+    </h1>
+    <p class="text-base text-stone-600 dark:text-stone-300 max-w-2xl leading-relaxed">
+      Applied robotics, wildlife conservation hardware architectures, compound local-SLM agents, and browser-based humanoid physics simulations.
+    </p>
+  </section>
+
+  <!-- Category Filters -->
+  <div class="flex flex-wrap gap-2 mb-8" id="category-filters">
+    {categories.map((cat, idx) => (
+      <button
+        type="button"
+        data-filter={cat}
+        class:list={[
+          'filter-btn px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors cursor-pointer',
+          idx === 0
+            ? 'bg-stone-900 text-stone-50 dark:bg-stone-100 dark:text-zinc-950'
+            : 'bg-stone-200/70 text-stone-700 hover:bg-stone-300/70 dark:bg-zinc-900 dark:text-stone-300 dark:hover:bg-zinc-800',
+        ]}
+      >
+        {cat}
+      </button>
+    ))}
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-grid">
+    {projects.map((project) => (
+      <ProjectCard
+        slug={project.id}
+        title={project.data.title}
+        tagline={project.data.tagline}
+        category={project.data.category}
+        status={project.data.status}
+        cover={project.data.cover}
+        stack={project.data.stack}
+        github={project.data.github}
+      />
+    ))}
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  const buttons = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.project-card');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.getAttribute('data-filter');
+      buttons.forEach((b) => {
+        b.className =
+          'filter-btn px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors cursor-pointer bg-stone-200/70 text-stone-700 hover:bg-stone-300/70 dark:bg-zinc-900 dark:text-stone-300 dark:hover:bg-zinc-800';
+      });
+      btn.className =
+        'filter-btn px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors cursor-pointer bg-stone-900 text-stone-50 dark:bg-stone-100 dark:text-zinc-950';
+
+      cards.forEach((card) => {
+        const cat = card.getAttribute('data-category');
+        card.style.display = selected === 'All' || cat === selected ? '' : 'none';
+      });
+    });
+  });
+</script>

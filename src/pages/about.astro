@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const experience = [
+  {
+    role: 'Software Engineer — Sensors AI (Platforms & Devices / Google DeepMind)',
+    org: 'Ekumen Labs (Supporting Google)',
+    period: '2026 Q4 — Present',
+    location: 'Remote · Buenos Aires, AR',
+    bullets: [
+      'Working at the intersection of Google Platforms & Devices and Google DeepMind on Sensors AI initiatives.',
+      'Building production tooling, interfaces, and engineering workflows supporting next-generation sensing and AI systems.',
+    ],
+  },
+  {
+    role: 'Software Engineer — Multimodal Health & Fitness Data Tooling',
+    org: 'Ekumen Labs (Supporting Google)',
+    period: '2024 Q4 — 2026 Q3',
+    location: 'Remote · Buenos Aires, AR',
+    bullets: [
+      'Accelerated health and fitness data labeling throughput by building custom HTML visualizations tailored for multimodal evaluation.',
+      'Implemented simultaneous video and audio views with user-configurable grid layouts for complex annotation workflows.',
+      'Migrated legacy JavaScript protocol buffer definitions to strict TypeScript types, improving system reliability and developer velocity.',
+      'Integrated new platform capabilities into evaluation pipelines using Angular, TypeScript, Java, and Python.',
+    ],
+  },
+  {
+    role: 'Software Engineer — AI Fitness Coaching Platform',
+    org: 'Ekumen Labs (Supporting Google)',
+    period: '2023 Q2 — 2023 Q4',
+    location: 'Remote · Buenos Aires, AR',
+    bullets: [
+      'Migrated the Angular web application out of experimental directories into a maintainable, tested production architecture.',
+      'Built user-facing video upload workflows and internal ML metadata/video analysis tooling using Angular, TypeScript, Firebase, and FastAPI.',
+      'Created movement assessment utilities to quantify the accuracy of ML exercise-form detectors.',
+    ],
+  },
+  {
+    role: 'Software Engineer — Video Dubbing & Prosody Interfaces',
+    org: 'Ekumen Labs (Supporting Google)',
+    period: '2022 Q1 — 2023 Q1',
+    location: 'Remote · Buenos Aires, AR',
+    bullets: [
+      'Built interactive UI controls for synthetic-speech prosody tuning in React, TypeScript, and Redux-Observable.',
+      'Authored technical specifications, aligned architecture across teams, and resolved critical UX-blocking bugs.',
+    ],
+  },
+  {
+    role: 'Web Software Developer & Technical Interviewer',
+    org: 'Ekumen Labs (Internal Responsibilities)',
+    period: '2022 Q1 — Present',
+    location: 'Buenos Aires, AR',
+    bullets: [
+      'Conducted technical interviews and competency evaluations to match engineers with web and 3D software projects.',
+      'Designed and delivered an internal Three.js workshop expanding company capabilities in 3D web rendering.',
+    ],
+  },
+];
+
+const skills = [
+  { group: 'Languages', items: ['TypeScript', 'Python', 'JavaScript', 'Java', 'Julia', 'C++'] },
+  { group: 'Web & 3D', items: ['React', 'Angular', 'Astro', 'Three.js', 'Tailwind CSS', 'FastAPI', 'Node.js', 'Firebase'] },
+  { group: 'Robotics & AI', items: ['PyTorch', 'MuJoCo', 'ROS 2', 'NVIDIA Isaac Sim / GR00T', 'YOLO11', 'Local SLMs / LoRA'] },
+];
+---
+
+<BaseLayout
+  title="About & CV — Matias Borghi"
+  description="Background, experience, and interests of Matias Borghi: Physicist, Software Engineer at Ekumen Labs supporting Google, Physical AI & Wildlife Conservation builder."
+>
+  <!-- Bio Header -->
+  <section class="pb-12 border-b border-stone-200/80 dark:border-zinc-800/80">
+    <div class="flex flex-col sm:flex-row items-start gap-7">
+      <img
+        src="/myblog/me.jpeg"
+        alt="Matias Borghi"
+        class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl object-cover ring-1 ring-stone-200 dark:ring-zinc-800 shadow-md shrink-0"
+      />
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-emerald-700 dark:text-emerald-400 mb-2">
+          About &amp; Curriculum Vitae
+        </p>
+        <h1 class="font-serif text-4xl font-semibold text-stone-950 dark:text-white mb-4">
+          Matias Borghi
+        </h1>
+        <p class="text-base text-stone-700 dark:text-stone-300 leading-relaxed mb-3 max-w-2xl">
+          I'm a Physicist and Software Engineer based in Buenos Aires, Argentina. My background started in statistical physics and radio astronomy before moving into full-stack web engineering, 3D interfaces, and multimodal ML tooling at <strong>Ekumen Labs</strong> supporting <strong>Google</strong>.
+        </p>
+        <p class="text-base text-stone-700 dark:text-stone-300 leading-relaxed max-w-2xl">
+          Lately, my independent research and open-source projects sit at the intersection of <strong>Physical AI, robotics, and wildlife conservation</strong> — from low-cost autonomous beach-cleaning robots and solar wildlife road-crossing detectors in Argentina to local-SLM compound robotics agents and browser-based humanoid physics simulations. Outside engineering, I enjoy playing the violin, cycling, cooking, and traveling.
+        </p>
+        <div class="flex flex-wrap gap-3 mt-5 text-sm font-medium">
+          <a href="https://github.com/mattborghi" target="_blank" rel="noopener noreferrer" class="text-emerald-700 dark:text-emerald-400 hover:underline">GitHub ↗</a>
+          <span class="text-stone-300 dark:text-zinc-700">·</span>
+          <a href="https://www.linkedin.com/in/borghimatias/" target="_blank" rel="noopener noreferrer" class="text-emerald-700 dark:text-emerald-400 hover:underline">LinkedIn ↗</a>
+          <span class="text-stone-300 dark:text-zinc-700">·</span>
+          <a href="mailto:borghi.matias@gmail.com" class="text-emerald-700 dark:text-emerald-400 hover:underline">Write me an email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="py-12 border-b border-stone-200/80 dark:border-zinc-800/80">
+    <h2 class="font-serif text-3xl font-semibold text-stone-950 dark:text-white mb-8">Experience</h2>
+    <div class="space-y-8">
+      {experience.map((job) => (
+        <div class="relative pl-6 border-l-2 border-stone-200 dark:border-zinc-800">
+          <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-emerald-600 dark:bg-emerald-400 ring-4 ring-stone-50 dark:ring-zinc-950"></span>
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1">
+            <h3 class="font-serif text-xl font-semibold text-stone-900 dark:text-white">{job.role}</h3>
+            <span class="text-xs font-mono text-stone-500 dark:text-stone-400 shrink-0">{job.period}</span>
+          </div>
+          <p class="text-sm font-medium text-emerald-700 dark:text-emerald-400 mb-3">
+            {job.org} · <span class="text-stone-500 dark:text-stone-400 font-normal">{job.location}</span>
+          </p>
+          <ul class="space-y-1.5 text-sm sm:text-base text-stone-600 dark:text-stone-300 list-disc pl-5">
+            {job.bullets.map((b) => (
+              <li>{b}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Education & Research -->
+  <section class="py-12 border-b border-stone-200/80 dark:border-zinc-800/80">
+    <h2 class="font-serif text-3xl font-semibold text-stone-950 dark:text-white mb-6">Education &amp; Research</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="p-6 rounded-2xl border border-stone-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900/60">
+        <p class="text-xs font-mono text-emerald-700 dark:text-emerald-400 mb-1">2010 — 2017</p>
+        <h3 class="font-serif text-xl font-semibold text-stone-900 dark:text-white">Lic. en Física (MSc. equivalent)</h3>
+        <p class="text-sm text-stone-500 dark:text-stone-400 mb-2">National University of La Plata (UNLP)</p>
+        <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+          Graduate thesis on phase transitions in an Ising-type model with spin-orientation-dependent interaction parameters (IFLYSIB). Also served as Teaching Assistant in Classical Mechanics and Electromagnetism.
+        </p>
+      </div>
+      <div class="p-6 rounded-2xl border border-stone-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900/60">
+        <p class="text-xs font-mono text-emerald-700 dark:text-emerald-400 mb-1">2014 — 2015</p>
+        <h3 class="font-serif text-xl font-semibold text-stone-900 dark:text-white">Radio Astronomy Research Collaborator</h3>
+        <p class="text-sm text-stone-500 dark:text-stone-400 mb-2">Argentine Institute of Radio Astronomy (IAR)</p>
+        <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+          Built Monte Carlo simulation tools in C++ and R to evaluate radio emission detection from extensive cosmic-ray air showers; presented at the 100th Annual Meeting of the Argentine Physics Association (AFA).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Skills -->
+  <section class="pt-12">
+    <h2 class="font-serif text-3xl font-semibold text-stone-950 dark:text-white mb-6">Technical Stack</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+      {skills.map((group) => (
+        <div class="p-5 rounded-2xl border border-stone-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900/60">
+          <h3 class="font-mono text-xs uppercase tracking-widest text-emerald-700 dark:text-emerald-400 mb-3">
+            {group.group}
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            {group.items.map((item) => (
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-stone-100 dark:bg-zinc-800 text-stone-800 dark:text-stone-200">
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
